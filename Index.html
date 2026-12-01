@@ -3,200 +3,290 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yadav Video Studio</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#101116;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:17px;background:#191b24;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #30323d;
-}
-.logo{font-size:20px;font-weight:bold;color:#8c7cff}
-button{
- background:#765cff;color:white;border:0;
- padding:11px 15px;border-radius:9px;
- font-weight:bold;cursor:pointer;
-}
-.container{padding:15px;max-width:1000px;margin:auto}
-h2{font-size:19px}
-.preview{
- background:#050506;border-radius:13px;
- height:300px;display:flex;
- justify-content:center;align-items:center;
- overflow:hidden;position:relative;
-}
+body{margin:0;background:#101116;color:white;font-family:Arial}
+header{padding:17px;background:#191b24;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:bold;color:#907aff}
+button{border:0;border-radius:9px;background:#765cff;color:white;padding:12px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45}
+main{max-width:850px;margin:auto;padding:15px}
+h2{font-size:20px}
+.preview{height:300px;background:#050505;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 video{width:100%;height:100%;object-fit:contain}
-#overlay{
- position:absolute;top:45%;left:0;width:100%;
- text-align:center;font-size:25px;
- font-weight:bold;text-shadow:2px 2px 4px black;
- pointer-events:none;
-}
-.tools{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:9px;margin:17px 0;
-}
-.tool{
- background:#20222c;border:1px solid #333542;
- border-radius:10px;padding:14px 5px;
- text-align:center;font-size:12px;
-}
-.tool span{display:block;font-size:21px;margin-bottom:7px}
-.panel{
- background:#1b1d27;border-radius:12px;
- padding:15px;margin:13px 0;
-}
-input[type="text"]{
- width:100%;padding:12px;background:#101116;
- border:1px solid #414353;color:white;
- border-radius:8px;margin:9px 0;
-}
-input[type="range"]{width:100%;accent-color:#806aff}
-.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.controls button{flex:1}
-#timeline{
- background:#292b37;padding:14px;
- border-radius:8px;overflow:hidden;
-}
-.track{
- height:35px;background:#6252a7;
- border-radius:5px;margin-top:8px;
- display:flex;align-items:center;padding:8px;
- font-size:12px;overflow:hidden;
-}
-.small{font-size:12px;color:#a7a9b8}
-footer{text-align:center;padding:25px;color:#888}
-@media(max-width:450px){
- .preview{height:250px}
- .tools{grid-template-columns:repeat(4,1fr)}
-}
+.panel{background:#1d1f2b;border-radius:12px;padding:15px;margin:15px 0}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.row button{flex:1}
+input[type=range]{width:100%;accent-color:#907aff}
+input[type=number]{width:100%;padding:11px;background:#101116;border:1px solid #444;color:white;border-radius:7px}
+.small{font-size:12px;color:#aaa}
+.status{color:#b9aaff;white-space:pre-wrap;overflow-wrap:anywhere}
+.track{height:14px;background:#363344;border-radius:20px;overflow:hidden}
+.progress{height:100%;width:0;background:#8a71ff}
+a{color:#b8a6ff}
+@media(max-width:450px){.preview{height:250px}}
 </style>
 </head>
 <body>
 
 <header>
  <div class="logo">✦ YADAV STUDIO</div>
- <button onclick="document.getElementById('file').click()">+ New Project</button>
+ <label>
+  <input id="file" type="file" accept="video/*" hidden>
+  <span style="display:inline-block;background:#765cff;padding:12px;border-radius:9px;font-weight:bold">+ New Project</span>
+ </label>
 </header>
 
-<div class="container">
- <h2>Video Editor</h2>
+<main>
+<h2>Video Editor</h2>
 
- <div class="preview">
-  <video id="video" playsinline></video>
-  <div id="overlay"></div>
-  <div id="placeholder">Import Your Video</div>
- </div>
-
- <input type="file" id="file" accept="video/*" hidden>
-
- <div class="controls">
-  <button onclick="playVideo()">▶ / ❚❚ Play</button>
-  <button onclick="splitVideo()">✂ Split</button>
-  <button onclick="resetVideo()">↺ Reset</button>
- </div>
-
- <div class="panel">
-  <b>Timeline</b>
-  <p class="small">Video Track</p>
-  <div id="timeline">
-   <div class="track" id="track">Your video will appear here</div>
-  </div>
-  <p class="small">Trim Start</p>
-  <input type="range" id="start" min="0" max="100" value="0">
-  <p class="small">Trim End</p>
-  <input type="range" id="end" min="0" max="100" value="100">
-  <p class="small" id="duration">Duration: 0 seconds</p>
- </div>
-
- <div class="panel">
-  <b>Text Editor</b>
-  <input type="text" id="text" placeholder="Enter your video text">
-  <button onclick="addText()">Add Text</button>
-  <button onclick="clearText()" style="background:#454653">Remove Text</button>
- </div>
-
- <h2>Editing Tools</h2>
- <div class="tools">
-  <div class="tool"><span>✂</span>Trim</div>
-  <div class="tool"><span>🎵</span>Music</div>
-  <div class="tool"><span>🔤</span>Text</div>
-  <div class="tool"><span>🎨</span>Filters</div>
-  <div class="tool"><span>⚡</span>Speed</div>
-  <div class="tool"><span>↔</span>Crop</div>
-  <div class="tool"><span>🔄</span>Rotate</div>
-  <div class="tool"><span>🎬</span>Effects</div>
- </div>
-
- <div class="panel">
-  <b>Export Project</b>
-  <p class="small">Video editing and export engine will be added in the next development step.</p>
-  <button onclick="alert('Export engine will be connected in the next update.')">Export Video</button>
- </div>
+<div class="preview">
+ <video id="video" controls playsinline></video>
 </div>
 
-<footer>Yadav Industries © 2026 · Yadav Video Studio</footer>
+<div class="panel">
+ <b>Video Information</b>
+ <p class="small" id="info">Import a video to start editing</p>
+</div>
 
-<script>
+<div class="panel">
+ <b>✂ Trim Video</b>
+ <p class="small">Start Time (seconds)</p>
+ <input type="number" id="start" min="0" step="0.1" value="0">
+ <p class="small">End Time (seconds)</p>
+ <input type="number" id="end" min="0" step="0.1" value="0">
+ <div class="row">
+  <button onclick="setStart()">Set Start at Playhead</button>
+  <button onclick="setEnd()">Set End at Playhead</button>
+ </div>
+ <button id="trimBtn" style="width:100%" onclick="trimVideo()" disabled>✂ Trim & Export MP4</button>
+</div>
+
+<div class="panel">
+ <b>✂ Split Video</b>
+ <p class="small">Play the video and pause where you want to split it.</p>
+ <p class="small" id="playhead">Playhead: 0.0 seconds</p>
+ <button id="splitBtn" style="width:100%" onclick="splitVideo()" disabled>Split into Two MP4 Videos</button>
+</div>
+
+<div class="panel">
+ <b>Export Progress</b>
+ <div class="track"><div class="progress" id="progress"></div></div>
+ <p class="status" id="status">Waiting for video...</p>
+ <div id="downloads"></div>
+</div>
+
+<div class="panel">
+ <b>Editing Engine</b>
+ <p class="small">Powered by FFmpeg WebAssembly</p>
+ <button id="loadBtn" onclick="loadEngine()">Load Video Engine</button>
+</div>
+</main>
+
+<script type="module">
+import {FFmpeg} from
+'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/index.js';
+
+import {fetchFile,toBlobURL} from
+'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js';
+
 const video=document.getElementById('video');
-const file=document.getElementById('file');
-const placeholder=document.getElementById('placeholder');
-let videoURL=null;
+const fileInput=document.getElementById('file');
+const startInput=document.getElementById('start');
+const endInput=document.getElementById('end');
+const status=document.getElementById('status');
+const progress=document.getElementById('progress');
+const downloads=document.getElementById('downloads');
 
-file.onchange=function(){
- const f=this.files[0];
+let sourceFile=null;
+let sourceURL=null;
+let ffmpeg=null;
+let engineReady=false;
+let busy=false;
+let downloadURLs=[];
+
+function message(t){status.textContent=t}
+function setProgress(p){progress.style.width=Math.min(100,Math.max(0,p))+'%'}
+
+fileInput.onchange=()=>{
+ const f=fileInput.files[0];
  if(!f)return;
- if(videoURL)URL.revokeObjectURL(videoURL);
- videoURL=URL.createObjectURL(f);
- video.src=videoURL;
+ if(!f.type.startsWith('video/')){
+  message('Please select a video file.');
+  return;
+ }
+ if(sourceURL)URL.revokeObjectURL(sourceURL);
+ sourceFile=f;
+ sourceURL=URL.createObjectURL(f);
+ video.src=sourceURL;
  video.load();
- document.getElementById('track').textContent=f.name;
- placeholder.style.display='none';
+ downloads.innerHTML='';
+ message('Video imported successfully.');
 };
 
-video.onloadedmetadata=function(){
- document.getElementById('duration').textContent=
- 'Duration: '+video.duration.toFixed(1)+' seconds';
+video.onloadedmetadata=()=>{
+ const d=video.duration;
+ startInput.value=0;
+ endInput.value=d.toFixed(2);
+ startInput.max=d;
+ endInput.max=d;
+ document.getElementById('info').textContent=
+ sourceFile.name+' | '+d.toFixed(2)+' seconds';
+ document.getElementById('trimBtn').disabled=false;
+ document.getElementById('splitBtn').disabled=false;
 };
 
-function playVideo(){
- if(!video.src)return alert('First import a video');
- if(video.paused)video.play();else video.pause();
-}
+video.ontimeupdate=()=>{
+ document.getElementById('playhead').textContent=
+ 'Playhead: '+video.currentTime.toFixed(2)+' seconds';
+};
 
-function addText(){
- document.getElementById('overlay').textContent=
- document.getElementById('text').value;
+function setStart(){
+ startInput.value=video.currentTime.toFixed(2);
 }
-function clearText(){
- document.getElementById('overlay').textContent='';
- document.getElementById('text').value='';
+function setEnd(){
+ endInput.value=video.currentTime.toFixed(2);
 }
-function resetVideo(){
- video.pause();
- video.currentTime=0;
- document.getElementById('start').value=0;
- document.getElementById('end').value=100;
-}
-function splitVideo(){
- if(!video.src)return alert('Import a video first');
- alert('Split point: '+video.currentTime.toFixed(2)+' seconds');
-}
-document.getElementById('start').oninput=function(){
- if(video.duration){
- video.currentTime=video.duration*this.value/100;
+window.setStart=setStart;
+window.setEnd=setEnd;
+
+async function loadEngine(){
+ if(busy)return;
+ if(engineReady){message('Video engine is ready.');return;}
+ busy=true;
+ document.getElementById('loadBtn').disabled=true;
+ message('Downloading FFmpeg engine. Please wait...');
+ try{
+  ffmpeg=new FFmpeg();
+
+  ffmpeg.on('progress',({progress:p})=>{
+   setProgress(p*100);
+  });
+
+  const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
+
+  await ffmpeg.load({
+   coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),
+   wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')
+  });
+
+  engineReady=true;
+  message('Video engine loaded successfully!');
+ }catch(e){
+  message('Engine loading failed: '+e.message+
+  '\nCheck internet and try again.');
+ }finally{
+  busy=false;
+  document.getElementById('loadBtn').disabled=false;
  }
-};
-document.getElementById('end').oninput=function(){
- if(Number(this.value)<Number(document.getElementById('start').value)){
- this.value=document.getElementById('start').value;
+}
+window.loadEngine=loadEngine;
+
+async function prepare(){
+ if(!sourceFile)throw Error('Please import a video first.');
+ if(!engineReady)throw Error('Please load the Video Engine first.');
+ if(busy)throw Error('Another operation is running.');
+}
+
+async function writeSource(){
+ await ffmpeg.writeFile('input.mp4',await fetchFile(sourceFile));
+}
+
+async function exportPart(a,b,name){
+ const duration=b-a;
+ if(a<0||duration<=0||b>video.duration+0.05)
+  throw Error('Invalid trim time.');
+
+ await ffmpeg.exec([
+  '-ss',a.toFixed(3),
+  '-i','input.mp4',
+  '-t',duration.toFixed(3),
+  '-map','0:v:0',
+  '-map','0:a?',
+  '-c:v','libx264',
+  '-preset','ultrafast',
+  '-crf','23',
+  '-c:a','aac',
+  '-movflags','+faststart',
+  '-y',name
+ ]);
+ const data=await ffmpeg.readFile(name);
+ const blob=new Blob([data],{type:'video/mp4'});
+ addDownload(blob,name);
+ await ffmpeg.deleteFile(name);
+}
+
+function addDownload(blob,name){
+ const url=URL.createObjectURL(blob);
+ downloadURLs.push(url);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download=name;
+ a.textContent='⬇ Download '+name;
+ a.style.display='block';
+ a.style.marginTop='12px';
+ downloads.appendChild(a);
+}
+
+async function trimVideo(){
+ try{
+  await prepare();
+  const a=Number(startInput.value);
+  const b=Number(endInput.value);
+  if(a<0||b<=a||b>video.duration)
+   throw Error('Check Start and End times.');
+
+  busy=true;
+  document.getElementById('trimBtn').disabled=true;
+  message('Preparing video...');
+  setProgress(0);
+
+  await writeSource();
+  message('Trimming video and creating MP4...');
+  await exportPart(a,b,'yadav-trimmed.mp4');
+
+  message('Trim completed! Download your MP4 below.');
+  setProgress(100);
+ }catch(e){message('Error: '+e.message);}
+ finally{
+  busy=false;
+  document.getElementById('trimBtn').disabled=!sourceFile;
  }
-};
+}
+window.trimVideo=trimVideo;
+
+async function splitVideo(){
+ try{
+  await prepare();
+  const cut=video.currentTime;
+  const total=video.duration;
+
+  if(cut<0.5||cut>=total-0.5)
+   throw Error('Pause between the start and end of the video.');
+
+  busy=true;
+  document.getElementById('splitBtn').disabled=true;
+  message('Preparing split...');
+  setProgress(0);
+
+  await writeSource();
+  message('Creating first video...');
+  await exportPart(0,cut,'yadav-part-1.mp4');
+
+  message('Creating second video...');
+  await exportPart(cut,total,'yadav-part-2.mp4');
+
+  message('Split completed! Download both videos below.');
+  setProgress(100);
+ }catch(e){message('Error: '+e.message);}
+ finally{
+  busy=false;
+  document.getElementById('splitBtn').disabled=!sourceFile;
+ }
+}
+window.splitVideo=splitVideo;
 </script>
 </body>
 </html>
